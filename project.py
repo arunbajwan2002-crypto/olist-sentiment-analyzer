@@ -74,12 +74,17 @@ top_10_categories = df['product_category_name_english'].value_counts().head(10).
 # plt.tight_layout()
 # plt.show()
 
+print('Missing/zero ratings:', (df['review_score'].isna() | (df['review_score'] == 0)).sum())
+print('Duplicate rows:', df.duplicated(subset=['order_id', 'review_comment_message']).sum())  
+
+df = df.drop_duplicates(subset=['order_id', 'review_comment_message']).reset_index(drop=True)
+print('Rows after removing duplicates:', len(df))
 
 df['sentiment'] = (df['review_score'] >= 4).astype(int)
-# print(f'Total number of positive reviews: {(df['sentiment'] == 1).sum()}')
 
 nlp_data = df[df['review_comment_message'].str.strip() != 'No Comment'].reset_index(drop = True)
-# print(f'Total number of reviews: {len(nlp_data)}')
+print(f'Total number of reviews: {len(nlp_data)}')
+print(f'Total number of positive reviews: {(nlp_data['sentiment'] == 1).sum()}')
 
 from sklearn.model_selection import train_test_split
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -93,7 +98,7 @@ tfidf = TfidfVectorizer(max_features = 5000)
 train_data = tfidf.fit_transform(X_train)
 test_data = tfidf.transform(X_test)
 
-# print('Text data successfully converted to numbers')
+print('Text data successfully converted to numbers')
 # print(f'Train data range: {train_data.shape}')
 
 from sklearn.linear_model import LogisticRegression
