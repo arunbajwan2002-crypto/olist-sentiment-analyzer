@@ -8,7 +8,7 @@ vectorizer = joblib.load('tfidf_vectorizer.pkl')
 
 st.set_page_config(page_title="Olist Sentiment Analyzer", page_icon="")
 st.title("E-Commerce Customer Sentiment Analyzer")
-st.write("Enter a customer review to predict whether the sentiment is Positive or Negative.")
+st.write("Enter a customer review in Portuguese language to predict whether the sentiment is Positive or Negative.")
 
 user_review = st.text_area("Customer Review:")
 
