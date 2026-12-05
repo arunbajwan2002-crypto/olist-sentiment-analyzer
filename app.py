@@ -13,8 +13,9 @@ st.write("Enter a customer review to predict whether the sentiment is Positive o
 user_review = st.text_area("Customer Review:")
 
 if st.button("Predict Sentiment"):
+    
     if user_review.strip() == "":
-        st.warning("Please enter a review first!")
+        st.warning("Please enter a review in Portuguese language first!")
     else:
         vec_text = vectorizer.transform([user_review])
         prediction = model.predict(vec_text)
